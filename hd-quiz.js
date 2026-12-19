@@ -94,7 +94,7 @@ function routine(){
  const why={};let items=[];const add=(k,w)=>{if(!items.includes(k)){items.push(k);why[k]=w}};
  add('sabonete',`Base de qualquer rotina: você tem pele ${pele.split(' —')[0].toLowerCase()||'a cuidar'} e hoje sua rotina é “${(A.rotina||'').toLowerCase()}”. Limpar bem, sem agredir, é o que permite aos outros ativos funcionarem.`);
  let star=null;
- if(d.includes('Manchas / tom irregular')){add('mela',`Você apontou manchas/tom irregular como uma das suas principais queixas — é exatamente para a aparência de manchas e um tom mais uniforme que o Mela Solution entra como produto estrela da sua noite.`);star='mela'}
+ if(d.includes('Manchas / tom irregular')){add('mela',`Você apontou manchas/tom irregular — o Mela Solution entra como produto estrela porque auxilia na despigmentação do excesso de melanina, incluindo manchas senis e solares, ajudando a uniformizar o tom. Uso manhã e noite; de dia, finalize com protetor solar.`);star='mela'}
  if(d.includes('Acne, cravos e poros')||d.includes('Oleosidade')){add('antiacne',`Você relatou ${d.includes('Acne, cravos e poros')?'acne, cravos e poros':'oleosidade'}${oleosa?' e pele com tendência oleosa':''}. O Antiacne à noite ajuda a controlar a oleosidade e a aparência da acne sem você precisar de vários produtos.`);star=star||'antiacne'}
  if(d.includes('Manchas / tom irregular')||d.includes('Opacidade / textura áspera')||d.includes('Linhas e rugas')){add('nano',`Você quer cuidar de ${d.includes('Manchas / tom irregular')?'manchas':d.includes('Opacidade / textura áspera')?'opacidade/textura':'linhas'}: a Nano C 20% pela manhã traz viço e ajuda na uniformidade do tom ao longo do dia.`);star=star||'nano'}
  if(d.includes('Flacidez / perda de volume')||(idade==='51 anos ou mais'&&d.includes('Linhas e rugas'))){add('up',`Você sinalizou ${d.includes('Flacidez / perda de volume')?'flacidez/perda de volume':'linhas na faixa dos 51+'} — o Up Sérum é o passo focado em sustentação, volume aparente e firmeza. Sem essa queixa, ele não entraria na sua rotina.`);star=(d.includes('Manchas / tom irregular')?star:'up')}
@@ -120,7 +120,7 @@ function result(){
  const applicationOrder=['sabonete','peeling','up','exo','hidratante','olhos','mela','nano','proage','antiacne'];
  const ordered=keys=>[...keys].sort((a,b)=>applicationOrder.indexOf(a)-applicationOrder.indexOf(b));
  const orderedItems=ordered(items);lastItems=orderedItems;
- const morning=ordered(['sabonete',...(items.includes('hidratante')?['hidratante']:[]),...(items.includes('olhos')?['olhos']:[]),...(items.includes('nano')?['nano']:[]),...(items.includes('proage')?['proage']:[])]);
+ const morning=ordered(['sabonete',...(items.includes('hidratante')?['hidratante']:[]),...(items.includes('olhos')?['olhos']:[]),...(items.includes('mela')?['mela']:[]),...(items.includes('nano')?['nano']:[]),...(items.includes('proage')?['proage']:[])]);
  const night=ordered(items.filter(k=>!['sabonete','nano'].includes(k)));
  const stepLabel=k=>P[k].n+(k==='peeling'?' — 1–2x/semana, após a limpeza e não na mesma noite de outros ativos fortes':'');
  app.innerHTML=`<section class="result-wrap">
